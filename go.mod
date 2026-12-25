@@ -2,7 +2,7 @@ module galben.org/node/internal/identity
 
 go 1.27.4
 
-require golang.org/x/sys v0.50.0 // indirect
+require golang.org/x/sys v0.51.0 // indirect
 
 require (
 	galben.org/node/internal/crypto v0.0.0
