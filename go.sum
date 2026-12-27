@@ -1,5 +1,5 @@
-galben.org/node/internal/crypto v0.0.0-20261225221746-7ec201881ac6 h1:UfrANm3USgJbFwlRki8mOyeG4RrUqGkTlItY39hQaCg=
-galben.org/node/internal/crypto v0.0.0-20261225221746-7ec201881ac6/go.mod h1:RHI5np5PdqIbEqI1LB4SYuheTQY1Jc/BeCeRCGzKvf8=
+galben.org/node/internal/crypto v1.0.0 h1:WhlN+ILqwevUq1qyVX6TjlWNoTsJQxe4Fy3RBM8NMiE=
+galben.org/node/internal/crypto v1.0.0/go.mod h1:RHI5np5PdqIbEqI1LB4SYuheTQY1Jc/BeCeRCGzKvf8=
 github.com/cloudflare/circl v1.6.5 h1:O64F26HEqNhznd/hrC5KZXVKYuKM2rx4deZDTc4ihQA=
 github.com/cloudflare/circl v1.6.5/go.mod h1:h5LNyxAc5nTue9DS5jT+48en2PSDYt3zdGnz5OstK6c=
 golang.org/x/sys v0.51.0 h1:GiQbI5SIsPK6ijvHbEJTccHfVpu1NeUOzk2I0ojkU/s=
