@@ -22,10 +22,19 @@ original array. CIRCL v1.6.5 keeps a separate copy in the private key.
 Treat the seed and the 4,896-byte expanded key returned by `Bytes()` as
 secret. The fixed seeds in the tests are public test data.
 
+### Sizes
+
+| Value | Bytes |
+|---|---:|
+| Seed | 32 |
+| Private key (expanded) | 4,896 |
+| Public key | 2,592 |
+| Signature | 4,627 |
+
 ## Signing contexts
 
-`Sign` and `Verify` accept only these exact context strings. Use the same
-context for both operations.
+`Sign` and `Verify` accept only these exact context strings and return
+`ErrSignature` for any other value. Use the same context for both operations.
 
 | Constant | Context |
 |---|---|
@@ -42,10 +51,14 @@ characters. Both fields use unpadded Base64URL. The checksum is the first
 four bytes of SHA3-384 over the prefix followed by the raw address.
 The all-zero address is invalid even with a matching checksum.
 
+`EncodeAddress` and `DecodeAddress` convert between both forms.
+`DecodeAddress` accepts only the canonical text and returns `ErrAddress`
+otherwise. A valid checksum does not prove that anyone controls the address.
+
 ## Requirements
 
 - Go 1.27.4 or later, as specified in `go.mod`.
-- The sibling `galben-crypto` module in a Go workspace, or access to the module versions in `go.mod`.
+- The `galben-crypto` and CIRCL versions pinned in `go.mod`, from the module cache or a configured proxy. The sibling `galben-crypto` checkout can replace the pinned version in a local Go workspace.
 
 ## Testing
 
