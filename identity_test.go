@@ -90,6 +90,24 @@ func TestZeroAddressChecksum(t *testing.T) {
 	}
 }
 
+func TestAddressLength(t *testing.T) {
+	text, err := EncodeAddress(Address{1})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for n := range text {
+		if a, err := DecodeAddress(text[:n]); err != ErrAddress || a != (Address{}) {
+			t.Fatal("truncated address accepted", n)
+		}
+	}
+	if _, err := DecodeAddress(text + "A"); err != ErrAddress {
+		t.Fatal("extended address accepted")
+	}
+	if a, err := DecodeAddress(text); err != nil || a != (Address{1}) {
+		t.Fatal(a, err)
+	}
+}
+
 func TestPrivateKeyBytes(t *testing.T) {
 	sk := NewKeyFromSeed([SeedSize]byte{1})
 	packed := sk.Bytes()
