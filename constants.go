@@ -1,5 +1,6 @@
 package identity
 
+// Sizes, text format and signing domains. They are part of the protocol.
 const (
 	// ML-DSA-87 key and signature sizes in bytes.
 	PrivateKeySize = 4_896

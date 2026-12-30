@@ -2,6 +2,7 @@ package identity
 
 import "github.com/cloudflare/circl/sign/mldsa/mldsa87"
 
+// SeedSize is the length in bytes of the seed that determines a key pair.
 const SeedSize = mldsa87.SeedSize
 
 // NewKeyFromSeed derives a signing key and clears its local copy of the seed.

@@ -1,3 +1,5 @@
+// Addresses, keys and signatures, compared with the standard library.
+
 package identity
 
 import (

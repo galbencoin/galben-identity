@@ -1,3 +1,5 @@
+// Recovery of keys from fixed seeds.
+
 package identity
 
 import (

@@ -55,10 +55,73 @@ The all-zero address is invalid even with a matching checksum.
 `DecodeAddress` accepts only the canonical text and returns `ErrAddress`
 otherwise. A valid checksum does not prove that anyone controls the address.
 
+## Flow
+
+```text
+seed or system entropy -> PrivateKey -> PublicKey -> DeriveAddress -> Address
+                              |                                         |
+                         Sign(message, context)                  EncodeAddress
+                              |                                         |
+                         Verify(key, message, context, signature)   "glb1..."
+```
+
+## Ports and adapters
+
+This module wraps CIRCL. No other module imports the signature library directly.
+
+| Side | Counterpart | Detail |
+| --- | --- | --- |
+| Outbound | `github.com/cloudflare/circl/sign/mldsa/mldsa87` | ML-DSA-87 implementation, used only in `keys.go` and `seed.go` |
+| Outbound | `galben-crypto` | SHA3-384 for addresses and checksums |
+| Implemented port | `block.Signer` in `galben-block` | `*PrivateKey` has the `PublicKey` and `Sign` methods that the port requires. An external signer can take its place. |
+| Consumers | `galben-transaction`, `galben-block`, `galben-poas-asr`, `galben-state`, `galben-validation`, `galben-mining`, `galben-node` and others | Keys, addresses and signature checks |
+
+## Example
+
+Save this as `example_test.go` in this directory and run `go test -run Example`.
+
+```go
+package identity_test
+
+import (
+	"fmt"
+
+	"galben.org/node/internal/identity"
+)
+
+func Example() {
+	key, err := identity.GenerateKey()
+	if err != nil {
+		panic(err)
+	}
+	public := key.PublicKey()
+	text, _ := identity.EncodeAddress(identity.DeriveAddress(public))
+	address, err := identity.DecodeAddress(text)
+	fmt.Println(len(text), text[:4], address == identity.DeriveAddress(public), err)
+
+	message := []byte("block hash")
+	signature, _ := key.Sign(message, identity.BlockContext)
+	fmt.Println(identity.Verify(public, message, identity.BlockContext, signature))
+	fmt.Println(identity.Verify(public, message, identity.StakeDepositContext, signature))
+	// Output:
+	// 74 glb1 true <nil>
+	// <nil>
+	// invalid ML-DSA-87 key, context or signature
+}
+```
+
 ## Requirements
 
 - Go 1.27.4 or later, as specified in `go.mod`.
 - The `galben-crypto` and CIRCL versions pinned in `go.mod`, from the module cache or a configured proxy. The sibling `galben-crypto` checkout can replace the pinned version in a local Go workspace.
+
+## Build
+
+This is a library, so `go build` only checks that it compiles:
+
+```sh
+GOWORK=off go build ./...
+```
 
 ## Testing
 
