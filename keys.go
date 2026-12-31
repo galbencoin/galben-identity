@@ -23,13 +23,6 @@ func GenerateKey() (*PrivateKey, error) {
 	return &PrivateKey{key: sk}, nil
 }
 
-// Bytes returns the expanded private key. Treat the result as a secret.
-func (sk *PrivateKey) Bytes() [PrivateKeySize]byte {
-	var out [PrivateKeySize]byte
-	sk.key.Pack(&out)
-	return out
-}
-
 // PublicKey returns the packed public key.
 func (sk *PrivateKey) PublicKey() PublicKey {
 	var out PublicKey

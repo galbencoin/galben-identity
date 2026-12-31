@@ -14,13 +14,12 @@ This repository is an internal Go module of the Galben node (`galben.org/node/in
 ## Key handling
 
 Use `GenerateKey` or `NewKeyFromSeed` to initialize a private key. Check
-`Valid()` before calling `PublicKey()` or `Bytes()` on a key that might be
-nil or uninitialized. `Sign` returns `ErrSignature` for such keys.
+`Valid()` before calling `PublicKey()` on a key that might be nil or
+uninitialized. `Sign` returns `ErrSignature` for such keys.
 
 `NewKeyFromSeed` clears its local copy of the seed. The caller owns the
 original array. CIRCL v1.6.5 keeps a separate copy in the private key.
-Treat the seed and the 4,896-byte expanded key returned by `Bytes()` as
-secret. The fixed seeds in the tests are public test data.
+Treat the seed as secret. The fixed seeds in the tests are public test data.
 
 ### Sizes
 

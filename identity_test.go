@@ -5,8 +5,6 @@ package identity
 import (
 	"crypto/mldsa"
 	"testing"
-
-	"github.com/cloudflare/circl/sign/mldsa/mldsa87"
 )
 
 func TestAddressVector(t *testing.T) {
@@ -107,25 +105,6 @@ func TestAddressLength(t *testing.T) {
 	}
 	if a, err := DecodeAddress(text); err != nil || a != (Address{1}) {
 		t.Fatal(a, err)
-	}
-}
-
-func TestPrivateKeyBytes(t *testing.T) {
-	sk := NewKeyFromSeed([SeedSize]byte{1})
-	packed := sk.Bytes()
-	defer clear(packed[:])
-	var restored mldsa87.PrivateKey
-	restored.Unpack(&packed)
-	var pub PublicKey
-	restored.Public().(*mldsa87.PublicKey).Pack(&pub)
-	if pub != sk.PublicKey() {
-		t.Fatal("public key changed after unpacking")
-	}
-	var expected [PrivateKeySize]byte
-	defer clear(expected[:])
-	sk.key.Pack(&expected)
-	if packed != expected {
-		t.Fatal("private key encoding differs from CIRCL")
 	}
 }
 

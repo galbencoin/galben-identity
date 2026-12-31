@@ -3,9 +3,8 @@ package identity
 // Sizes, text format and signing domains. They are part of the protocol.
 const (
 	// ML-DSA-87 key and signature sizes in bytes.
-	PrivateKeySize = 4_896
-	PublicKeySize  = 2_592
-	SignatureSize  = 4_627
+	PublicKeySize = 2_592
+	SignatureSize = 4_627
 
 	// Binary address and checksum sizes in bytes.
 	AddressSize  = 48
